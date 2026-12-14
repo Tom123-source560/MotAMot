@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8eb">
+<title>Mot à Mot — Le dictionnaire autrement</title>
+
+<style>
+:root {
+  --orange: #f28a27;
+  --orange-dark: #d96b13;
+  --yellow: #ffd15c;
+  --cream: #fff8eb;
+  --ink: #29251f;
+  --muted: #898176;
+  --white: #ffffff;
+  --line: #f0e8da;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #fffdfa;
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* NAVIGATION */
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: var(--orange); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-right a {
+  text-decoration: none;
+  color: #777064;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-right a:hover { color: var(--orange-dark); }
+
+.nav-label {
+  background: #fff1d9;
+  color: #b86a17;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+  background: var(--cream);
+  padding: 80px 20px 65px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "Aa";
+  position: absolute;
+  font-size: 230px;
+  font-weight: 900;
+  color: rgba(242,138,39,.055);
+  left: 3%;
+  top: -50px;
+  transform: rotate(-12deg);
+}
+
+.hero::after {
+  content: "?";
+  position: absolute;
+  font-size: 240px;
+  font-weight: 900;
+  color: rgba(255,209,92,.13);
+  right: 4%;
+  bottom: -90px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #ffedc9;
+  color: #c4751f;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  letter-spacing: -3px;
+  line-height: 1.08;
+  margin: 23px 0 15px;
+}
+
+h1 span { color: var(--orange); }
+
+.hero p {
+  color: #83796d;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 auto;
+}
+
+/* DICTIONNAIRE */
+
+.dictionary {
+  max-width: 850px;
+  margin: 65px auto 80px;
+  padding: 0 22px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 0 0 9px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* RECHERCHE */
+
+.search-box {
+  background: white;
+  border: 2px solid #f1e8d9;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  padding: 7px 8px 7px 17px;
+  box-shadow: 0 7px 25px rgba(100,70,30,.045);
+  transition: .2s;
+}
+
+.search-box:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 5px 25px rgba(242,138,39,.13);
+}
+
+.search-icon {
+  color: var(--orange);
+  font-size: 22px;
+  margin-right: 12px;
+}
+
+.search-box input {
+  flex: 1;
+  width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+  color: var(--ink);
+  background: transparent;
+  padding: 13px 0;
+}
+
+.search-box input::placeholder { color: #b3aca2; }
+
+.clear-btn {
+  border: 0;
+  background: #f7f3ed;
+  color: #8a8074;
+  border-radius: 9px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  margin-right: 7px;
+  display: none;
+  font-size: 17px;
+}
+
+.search-btn {
+  border: 0;
+  background: var(--orange);
+  color: white;
+  font-weight: 750;
+  border-radius: 11px;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.search-btn:hover { background: var(--orange-dark); }
+
+.search-help {
+  font-size: 11px;
+  color: #aaa195;
+  margin: 11px 5px 25px;
+}
+
+/* MOTS SUGGÉRÉS */
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 27px;
+}
+
+.suggestions button {
+  background: #fff8ec;
+  border: 1px solid #f3e7d4;
+  color: #9c6a32;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  background: #ffedcf;
+  border-color: var(--orange);
+}
+
+/* FILTRES */
+
+.filters {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  color: #81796f;
+  transition: .2s;
+}
+
+.filter:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+}
+
+.filter.active {
+  background: var(--orange);
+  color: white;
+  border-color: var(--orange);
+}
+
+/* RÉSULTATS */
+
+.results-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  font-size: 12px;
+  color: #989084;
+}
+
+.random-btn {
+  border: none;
+  background: transparent;
+  color: var(--orange-dark);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.words { display: grid; gap: 12px; }
+
+.word {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 19px 21px;
+  transition: .2s;
+}
+
+.word:hover {
+  border-color: #f2bd78;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(100,70,30,.055);
+}
+
+.word-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.word-side { flex: 1; }
+
+.word-old {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.word-new {
+  font-size: 18px;
+  font-weight: 750;
+  color: var(--orange-dark);
+  text-align: right;
+}
+
+.word-arrow {
+  color: var(--yellow);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.word-note {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #f4eee5;
+  color: #898176;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.word-tag {
+  display: inline-block;
+  background: #fff2dd;
+  color: #b87525;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  margin-top: 8px;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 20px;
+  background: #fff8ec;
+  border-radius: 15px;
+  color: #938779;
+}
+
+.empty strong {
+  display: block;
+  font-size: 17px;
+  color: #554b3d;
+  margin-bottom: 8px;
+}
+
+/* ASTUCES */
+
+.tips-section {
+  background: var(--cream);
+  padding: 75px 22px;
+}
+
+.tips-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.tips-title { text-align: center; margin-bottom: 35px; }
+
+.tips-title h2 {
+  font-size: 32px;
+  letter-spacing: -1.5px;
+  margin: 0 0 10px;
+}
+
+.tips-title h2 span { color: var(--orange); }
+
+.tips-title p {
+  color: #8e8375;
+  font-size: 14px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tip-card {
+  background: white;
+  padding: 25px;
+  border-radius: 17px;
+  border: 1px solid #f2e9db;
+}
+
+.tip-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #fff0d3;
+  border-radius: 13px;
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.tip-card h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.tip-card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #898176;
+  margin: 0;
+}
+
+/* MOT DU JOUR */
+
+.discovery {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 22px;
+}
+
+.discovery-card {
+  background: #30291f;
+  color: white;
+  padding: 34px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.discovery-card small {
+  color: #ffce75;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.discovery-card h2 {
+  font-size: 29px;
+  margin: 12px 0 8px;
+}
+
+.discovery-card p {
+  color: #c5bdb1;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.discovery-card button {
+  background: var(--yellow);
+  color: #473318;
+  border: 0;
+  padding: 14px 19px;
+  border-radius: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: #a39a8e;
+  font-size: 12px;
+}
+
+footer strong { color: var(--orange); }
+
+@media(max-width:650px) {
+  header { padding: 0 20px; height: 65px; }
+  .nav-right a { display: none; }
+  .hero { padding: 65px 20px 55px; }
+  .hero::before, .hero::after { font-size: 120px; }
+  h1 { letter-spacing: -2px; }
+  .dictionary { margin: 48px auto 60px; }
+  .search-box { padding-left: 12px; }
+  .search-icon { display: none; }
+  .search-btn { padding: 12px 13px; font-size: 12px; }
+  .search-box input { font-size: 14px; }
+  .word { padding: 16px; }
+  .word-old, .word-new { font-size: 15px; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .tips-section { padding: 55px 20px; }
+  .discovery-card {
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .discovery-card button { white-space: normal; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">mot<span>à</span>mot.</div>
+  <nav class="nav-right">
+    <a href="#dictionnaire">Dictionnaire</a>
+    <a href="#astuces">Astuces</a>
+    <span class="nav-label">LE FRANÇAIS AUTREMENT</span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">✦ Le dictionnaire des correspondances</span>
+    <h1>Les mots ont<br>plusieurs <span>vies.</span></h1>
+    <p>
+      Du langage familier aux expressions d'autrefois,
+      découvre les mots et leurs équivalents.
+      Le français n'aura bientôt plus de secrets pour toi.
+    </p>
+  </div>
+</section>
+
+<main class="dictionary" id="dictionnaire">
+
+  <div class="section-heading">
+    <h2>Explore le dictionnaire</h2>
+    <p>Un mot te vient à l'esprit ? Trouve sa correspondance.</p>
+  </div>
+
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input id="search"
+      type="search"
+      placeholder="Ex : ça, boulot, naguère, argent..."
+      autocomplete="off">
+    <button class="clear-btn" id="clear" aria-label="Effacer">×</button>
+    <button class="search-btn" id="searchButton">Rechercher</button>
+  </div>
+
+  <div class="search-help">
+    Recherche dans les deux sens : mot familier, mot courant ou définition.
+  </div>
+
+  <div class="suggestions">
+    <button data-word="ça">ça</button>
+    <button data-word="boulot">boulot</button>
+    <button data-word="argent">argent</button>
+    <button data-word="naguère">naguère</button>
+    <button data-word="voiture">voiture</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-cat="Tous">Tout</button>
+    <button class="filter" data-cat="Familier">Familier</button>
+    <button class="filter" data-cat="Ancien">Ancien</button>
+    <button class="filter" data-cat="Argot">Argot</button>
+    <button class="filter" data-cat="Abréviation">Abréviation</button>
+    <button class="filter" data-cat="Soutenu">Soutenu</button>
+  </div>
+
+  <div class="results-top">
+    <span id="count">0 correspondance</span>
+    <button class="random-btn" id="random">✦ Un mot au hasard</button>
+  </div>
+
+  <div class="words" id="words"></div>
+
+</main>
+
+<section class="tips-section" id="astuces">
+  <div class="tips-container">
+
+    <div class="tips-title">
+      <span class="eyebrow">✦ Pour aller plus loin</span>
+      <h2>Les petites <span>astuces</span> du français</h2>
+      <p>Quelques découvertes pour enrichir ton vocabulaire.</p>
+    </div>
+
+    <div class="tips-grid">
+
+      <article class="tip-card">
+        <div class="tip-icon">📚</div>
+        <h3>Un mot ancien, c'est quoi ?</h3>
+        <p>
+          Certains mots étaient très utilisés autrefois,
+          mais sont aujourd'hui rares dans les conversations.
+          Exemple : « naguère » signifie « autrefois ».
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-icon">💬</div>
+        <h3>Attention au contexte !</h3>
+        <p>
+          « Boulot » et « travail » désignent une activité
+          professionnelle, mais « boulot » est familier.
+          À l'écrit officiel, préfère « travail ».
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-icon">✨</div>
+        <h3>Enrichis ton vocabulaire</h3>
+        <p>
+          Pour éviter les répétitions, apprends plusieurs
+          façons d'exprimer une même idée.
+          « Beau » peut devenir « magnifique »,
+          « superbe » ou « splendide ».
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-icon">🕰️</div>
+        <h3>Voyage dans le temps</h3>
+        <p>
+          « Jadis » est un joli synonyme d'« autrefois ».
+          Il permet de donner une tonalité plus littéraire
+          à une phrase.
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <h3>Le bon mot au bon endroit</h3>
+        <p>
+          « Fric » est très familier, « argent » est neutre
+          et « finances » convient davantage à certains
+          contextes formels.
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-icon">🔎</div>
+        <h3>Observe les expressions</h3>
+        <p>
+          Les expressions françaises ne se traduisent pas
+          toujours mot à mot. « Donner sa langue au chat »
+          signifie renoncer à trouver une réponse.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="discovery">
+  <div class="discovery-card">
+    <div>
+      <small>✦ LE PETIT DÉFI DU VOCABULAIRE</small>
+      <h2>Connais-tu ce mot ?</h2>
+      <p id="dailyWord">
+        Découvre un mot choisi au hasard et apprends quelque chose de nouveau !
+      </p>
+    </div>
+    <button id="discover">Découvrir un mot →</button>
+  </div>
+</section>
+
+<footer>
+  <strong>motàmot.</strong> — Les mots ont plusieurs vies.<br><br>
+  Un dictionnaire pour les amoureux des mots.
+</footer>
+
+<script>
+const data = [
+  ["Ça","Cela","Familier","« Ça » est une forme courante et familière de « cela ».","Familier"],
+  ["Ouais","Oui","Familier","Une manière familière de répondre par l'affirmative.","Familier"],
+  ["Boulot","Travail","Familier","Désigne le travail ou l'activité professionnelle.","Familier"],
+  ["Gamin","Enfant","Familier","Désigne un enfant, souvent de façon affectueuse.","Familier"],
+  ["Bouquin","Livre","Familier","Un terme familier pour parler d'un livre.","Familier"],
+  ["Bagnole","Voiture","Familier","Un mot familier pour désigner une voiture.","Familier"],
+  ["Flemme","Manque de motivation","Familier","Avoir la flemme signifie ne pas avoir envie de faire quelque chose.","Familier"],
+  ["Pote","Ami","Familier","Désigne un ami ou une connaissance proche.","Familier"],
+  ["Choper","Attraper","Familier","Peut signifier attraper ou obtenir quelque chose.","Familier"],
+  ["Piger","Comprendre","Familier","Exemple : « J'ai pigé » signifie « J'ai compris ».","Familier"],
+  ["Se grouiller","Se dépêcher","Familier","Une façon familière de demander à quelqu'un d'aller plus vite.","Familier"],
+  ["Bosser","Travailler","Familier","Un synonyme familier de travailler.","Familier"],
+  ["Crevé","Très fatigué","Familier","Exprime une grande fatigue.","Familier"],
+  ["Sympa","Sympathique","Familier","Une forme abrégée et familière de sympathique.","Familier"],
+  ["Gueule","Visage","Familier","Terme familier, parfois grossier selon le contexte.","Familier"],
+  ["Baraque","Maison","Familier","Désigne une maison dans le langage familier.","Familier"],
+
+  ["Naguère","Autrefois","Ancien","Mot littéraire qui signifie « il y a peu de temps » ou « autrefois », selon son emploi historique.","Ancien"],
+  ["Jadis","Autrefois","Ancien","Désigne une époque passée, lointaine ou révolue.","Ancien"],
+  ["Moult","Beaucoup de","Ancien","Adjectif ou déterminant littéraire signifiant « nombreux » ou « beaucoup de ».","Ancien"],
+  ["Oncques","Jamais","Ancien","Adverbe ancien et littéraire signifiant « jamais ».","Ancien"],
+  ["Céans","Ici","Ancien","Adverbe ancien signifiant « ici, dans ce lieu ».","Ancien"],
+  ["Maintes","Plusieurs","Ancien","Déterminant littéraire féminin pluriel signifiant « de nombreuses ».","Ancien"],
+  ["Las","Hélas","Ancien","Interjection littéraire exprimant le regret ou la tristesse.","Ancien"],
+  ["Pardi","Bien sûr","Ancien","Interjection familière et vieillie exprimant la confirmation.","Ancien"],
+  ["Besogne","Travail","Ancien","Désigne une tâche ou un travail à accomplir.","Ancien"],
+  ["Icelle","Celle-ci","Ancien","Forme ancienne et juridique de « celle-ci ».","Ancien"],
+  ["Soudainement","Tout à coup","Soutenu","Une manière plus formelle de dire « tout à coup ».","Soutenu"],
+  ["Néanmoins","Cependant","Soutenu","Introduit une opposition ou une restriction.","Soutenu"],
+  ["Subséquemment","Par la suite","Soutenu","Signifie « dans un moment ultérieur ».","Soutenu"],
+  ["Demeure","Habitation","Soutenu","Un terme littéraire pour désigner un logement ou une maison.","Soutenu"],
+  ["Propos","Paroles","Soutenu","Peut désigner ce qui est dit ou un discours.","Soutenu"],
+
+  ["Fric","Argent","Argot","Un mot d'argot pour désigner l'argent.","Argot"],
+  ["Thune","Argent","Argot","Terme familier et argotique pour parler d'argent.","Argot"],
+  ["Flouze","Argent","Argot","Un terme d'argot désignant l'argent.","Argot"],
+  ["Keuf","Policier","Argot","Terme d'argot pour désigner un policier.","Argot"],
+  ["Daron","Père","Argot","Terme familier ou argotique pour parler de son père.","Argot"],
+  ["Daronne","Mère","Argot","Terme familier ou argotique pour parler de sa mère.","Argot"],
+  ["Kiffer","Apprécier beaucoup","Argot","Verbe familier signifiant aimer ou apprécier fortement.","Argot"],
+  ["Pécho","Séduire ou attraper","Argot","Verlan de « choper », avec plusieurs sens selon le contexte.","Argot"],
+  ["Relou","Pénible","Argot","Verlan de « lourd », pour parler de quelque chose d'agaçant.","Argot"],
+  ["Chelou","Bizarre","Argot","Verlan de « louche », qui signifie étrange ou suspect.","Argot"],
+
+  ["Aprem","Après-midi","Abréviation","Forme abrégée d'après-midi.","Abréviation"],
+  ["Ordi","Ordinateur","Abréviation","Forme abrégée d'ordinateur.","Abréviation"],
+  ["Prof","Professeur","Abréviation","Forme abrégée de professeur.","Abréviation"],
+  ["Fac","Faculté","Abréviation","Forme abrégée de faculté.","Abréviation"],
+  ["Resto","Restaurant","Abréviation","Forme abrégée de restaurant.","Abréviation"],
+  ["Ciné","Cinéma","Abréviation","Forme abrégée de cinéma.","Abréviation"],
+  ["Ado","Adolescent","Abréviation","Forme abrégée d'adolescent.","Abréviation"],
+  ["Déj","Déjeuner","Abréviation","Forme abrégée et familière de déjeuner.","Abréviation"],
+  ["D'ac","D'accord","Abréviation","Forme raccourcie de « d'accord ».","Abréviation"],
+  ["Météo","Météorologie","Abréviation","Forme raccourcie de météorologie.","Abréviation"],
+
+  ["Magnifique","Superbe","Soutenu","Deux adjectifs qui expriment une grande beauté.","Soutenu"],
+  ["Rapide","Véloce","Soutenu","« Véloce » signifie rapide, avec une nuance littéraire.","Soutenu"],
+  ["Content","Ravi","Soutenu","« Ravi » exprime une joie ou une satisfaction marquée.","Soutenu"],
+  ["Dire","Énoncer","Soutenu","« Énoncer » est une façon plus formelle de dire quelque chose.","Soutenu"]
+];
+
+const search = document.getElementById("search");
+const words = document.getElementById("words");
+const count = document.getElementById("count");
+const clear = document.getElementById("clear");
+
+let category = "Tous";
+
+function normalize(text) {
+  return text.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’']/g, " ")
+    .trim();
+}
+
+function render() {
+  const q = normalize(search.value);
+
+  clear.style.display = q ? "block" : "none";
+
+  const results = data.filter(item => {
+    const matchesCategory =
+      category === "Tous" || item[4] === category;
+
+    const matchesSearch = !q || item
+      .slice(0, 4)
+      .some(value => normalize(value).includes(q));
+
+    return matchesCategory && matchesSearch;
+  });
+
+  count.textContent = results.length +
+    (results.length > 1 ? " correspondances" : " correspondance");
+
+  if (!results.length) {
+    words.innerHTML = `
+      <div class="empty">
+        <strong>Aucun mot trouvé...</strong>
+        Essaie une autre orthographe ou une autre recherche.
+      </div>`;
+    return;
+  }
+
+  words.innerHTML = results.map(item => `
+    <article class="word">
+      <div class="word-main">
+        <div class="word-side">
+          <div class="word-old">${item[0]}</div>
+          <span class="word-tag">${item[4]}</span>
+        </div>
+        <div class="word-arrow">→</div>
+        <div class="word-side">
+          <div class="word-new">${item[1]}</div>
+        </div>
+      </div>
+      <div class="word-note">${item[3]}</div>
+    </article>
+  `).join("");
+}
+
+search.addEventListener("input", render);
+
+document.getElementById("searchButton")
+  .addEventListener("click", render);
+
+search.addEventListener("keydown", event => {
+  if (event.key === "Enter") render();
+});
+
+clear.addEventListener("click", () => {
+  search.value = "";
+  render();
+  search.focus();
+});
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".filter.active")
+      .classList.remove("active");
+
+    button.classList.add("active");
+    category = button.dataset.cat;
+    render();
+  });
+});
+
+document.querySelectorAll(".suggestions button")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      search.value = button.dataset.word;
+      category = "Tous";
+
+      document.querySelector(".filter.active")
+        .classList.remove("active");
+
+      document.querySelector('[data-cat="Tous"]')
+        .classList.add("active");
+
+      render();
+      document.getElementById("dictionnaire")
+        .scrollIntoView({behavior: "smooth"});
+    });
+  });
+
+document.getElementById("random")
+  .addEventListener("click", () => {
+    const item = data[Math.floor(Math.random() * data.length)];
+    search.value = item[0];
+    category = "Tous";
+
+    document.querySelector(".filter.active")
+      .classList.remove("active");
+
+    document.querySelector('[data-cat="Tous"]')
+      .classList.add("active");
+
+    render();
+  });
+
+document.getElementById("discover")
+  .addEventListener("click", () => {
+    const item = data[Math.floor(Math.random() * data.length)];
+
+    document.getElementById("dailyWord").textContent =
+      item[0] + " signifie « " + item[1] +
+      " ». " + item[3];
+
+    document.getElementById("discover").textContent =
+      "En découvrir un autre ↻";
+  });
+
+render();
+</script>
+
+</body>
+</html>
